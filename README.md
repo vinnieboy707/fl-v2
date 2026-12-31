@@ -6,4 +6,10 @@
 > **Needs:** unpack, `npm ci`, run the Hardhat tests, then Chenzo's key and decision to deploy. Kept out of the USB "works" folder.
 > **USB page:** https://vinnieboy707.github.io/chronos-docs/usb/out/INDEX.html
 
+## How to use (beginner)
+
+1. Download `dist/fl-v2.zip` from this repository (open the file and choose Download).
+2. Unzip it on the phone or computer. Inside, read `DEPLOY-V2.md` first. It lists the exact deploy and check steps.
+3. This repository holds no key and no secret. You need your own wallet and approval to deploy.
+
 Public download for the FlashLiquidator v2 phone bundle (zip only).
