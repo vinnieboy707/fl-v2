@@ -13,3 +13,9 @@
 3. This repository holds no key and no secret. You need your own wallet and approval to deploy.
 
 Public download for the FlashLiquidator v2 phone bundle (zip only).
+
+## Checks
+
+- File purposes: `python3 scripts/file_purposes.py --check`
+- AGENTS rules: `python3 scripts/agents_rules.py --check`
+- Tests: `python3 -m unittest discover -s tests`
