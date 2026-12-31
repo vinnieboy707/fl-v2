@@ -16,7 +16,7 @@ Status key: active = referenced and used; unused = dead and archived under archi
 | `docs/FILE_PURPOSES.md` | Generated index of every file's purpose and status in this repository. | active | used: generated index of every tracked file. |
 | `docs/agents-rules.json` | JSON data or configuration for agents rules in fl-v2. | active | used: referenced by the repository. |
 | `docs/file-purposes.json` | Configuration for the purpose index and file verdicts. | active | used: referenced by the repository. |
-| `scripts/agents_rules.py` | Operator script that runs agents rules for fl-v2. | active | used: referenced by the repository. |
+| `scripts/agents_rules.py` | Check each repository against the machine-checkable rules in its root AGENTS.md and fail on any break. | active | used: referenced by the repository. |
 | `scripts/file_purposes.py` | Operator script that runs file purposes for fl-v2. | active | used: referenced by the repository. |
 | `tests/test_file_purposes.py` | Test file that checks test file purposes for fl-v2. | active | used: referenced by the repository. |
 
