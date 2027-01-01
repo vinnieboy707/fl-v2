@@ -4,7 +4,7 @@
 
 Repository purpose: Public download bundle for the FlashLiquidator v2 phone bundle; only the archive is checked.
 
-Counts: 9 active, 0 unused (archived), 0 orphaned, 0 duplicate, 0 missing; 0 external.
+Counts: 11 active, 0 unused (archived), 0 orphaned, 0 duplicate, 0 missing; 0 external.
 
 Status key: active = referenced and used; unused = dead and archived under archive/; orphaned = defined here with no caller or reader; duplicate = copy of another file or repo; missing = expected but absent.
 
@@ -14,11 +14,13 @@ Status key: active = referenced and used; unused = dead and archived under archi
 | `README.md` | Main overview, setup and operating guide for fl-v2. | active | used: referenced by the repository. |
 | `dist/fl-v2.zip` | Archive or binary asset fl-v2.zip stored in fl-v2. | active | used: referenced by the repository. |
 | `docs/FILE_PURPOSES.md` | Generated index of every file's purpose and status in this repository. | active | used: generated index of every tracked file. |
+| `docs/VOCABULARY.md` | Define the words this repository uses to claim a result, one meaning each. | active | used: referenced by the repository. |
 | `docs/agents-rules.json` | JSON data or configuration for agents rules in fl-v2. | active | used: referenced by the repository. |
 | `docs/file-purposes.json` | Configuration for the purpose index and file verdicts. | active | used: referenced by the repository. |
 | `scripts/agents_rules.py` | Check each repository against the machine-checkable rules in its root AGENTS.md and fail on any break. | active | used: referenced by the repository. |
 | `scripts/file_purposes.py` | Operator script that runs file purposes for fl-v2. | active | used: referenced by the repository. |
 | `tests/test_file_purposes.py` | Test file that checks test file purposes for fl-v2. | active | used: referenced by the repository. |
+| `tests/test_vocabulary.py` | Test file that checks the vocabulary rule for fl-v2: complete needs a full check that exited 0 with strict gates clean. | active | used: referenced by the repository. |
 
 ## AGENTS.md rules enforced by scripts/agents_rules.py
 
@@ -32,3 +34,5 @@ Status key: active = referenced and used; unused = dead and archived under archi
 - `generated-blocks` — Generated block markers are balanced in Markdown and HTML.
 - `policy-floor` — `policy.json` keeps `minProfitOverGasUsd` at 0 when the field exists (m321).
 - `active-referenced` — Every file listed active in docs/FILE_PURPOSES.md is referenced.
+- `complete-definition` — docs/VOCABULARY.md defines complete as a full check that ran on the current code, exited 0, passed every test, and was clean under strict lint, strict TypeScript and strict Python.
+- `complete-claim` — A README status that claims complete must carry the proof: run on the current code, exit 0, every test passed, strict lint, strict TypeScript and strict Python.

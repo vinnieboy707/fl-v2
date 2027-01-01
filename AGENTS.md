@@ -15,6 +15,7 @@ Every file in this repository must know its purpose. These rules apply to every 
 9. Generated block markers are balanced in Markdown and HTML.
 10. `policy.json` keeps `minProfitOverGasUsd` at 0 when the field exists.
 11. `docs/FILE_PURPOSES.md` is generated. After adding, moving or removing a file run `python3 scripts/file_purposes.py --write`.
+12. **Complete has one meaning**, in `docs/VOCABULARY.md`: a project, component or item is complete only when its full check was run on the current code, exited 0, and showed every test passed, strict lint clean, strict TypeScript clean and strict Python clean (each where used). Never mark this repo or an item complete without that proof. `python3 scripts/agents_rules.py --check` enforces this.
 
 ## Checks
 

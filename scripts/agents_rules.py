@@ -25,7 +25,20 @@ RULE_DESCRIPTIONS = {
     "generated-blocks": "Generated block markers are balanced in Markdown and HTML.",
     "policy-floor": "`policy.json` keeps `minProfitOverGasUsd` at 0 when the field exists (m321).",
     "active-referenced": "Every file listed active in docs/FILE_PURPOSES.md is referenced.",
+    "complete-definition": "docs/VOCABULARY.md defines complete as a full check that ran on the current code, exited 0, passed every test, and was clean under strict lint, strict TypeScript and strict Python.",
+    "complete-claim": "A README status that claims complete must carry the proof: run on the current code, exit 0, every test passed, strict lint, strict TypeScript and strict Python.",
 }
+
+COMPLETE_CLAUSES = [
+    ("run on the current code", re.compile(r"\b(?:ran|run) on the current code\b", re.I)),
+    ("exited 0", re.compile(r"\bexited 0\b", re.I)),
+    ("every test passed", re.compile(r"\b(?:every|all) tests? (?:passed|pass)\b", re.I)),
+    ("strict lint", re.compile(r"\bstrict lint\b", re.I)),
+    ("strict TypeScript", re.compile(r"\bstrict TypeScript\b", re.I)),
+    ("strict Python", re.compile(r"\bstrict Python\b", re.I)),
+]
+
+VOCABULARY_PATH = "docs/VOCABULARY.md"
 
 SECRET_RULES = [
     ("private-key-block", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA |PGP )?PRIVATE KEY-----(?:\r?\n|\\n)[A-Za-z0-9+/=]{20,}")),
@@ -441,6 +454,49 @@ def check_policy_floor(root: Path, files: list[str]) -> list[tuple[str, int, str
     return errs
 
 
+def complete_term_block(root: Path) -> str | None:
+    text = read_text(root / VOCABULARY_PATH)
+    if text is None:
+        return None
+    match = re.search(r"(?ms)^## Term: complete\s*$(.*?)(?=^## |\Z)", text)
+    return match.group(1) if match else None
+
+
+def check_complete_definition(root: Path) -> list[tuple[str, int, str]]:
+    errs = []
+    block = complete_term_block(root)
+    if block is None:
+        return [(VOCABULARY_PATH, 1, "no 'complete' term is defined")]
+    for name, rx in COMPLETE_CLAUSES:
+        if not rx.search(block):
+            errs.append((VOCABULARY_PATH, 1, f"complete definition is missing: {name}"))
+    if not re.search(r"(?m)^- Source:\s*\S", block):
+        errs.append((VOCABULARY_PATH, 1, "complete term has no Source line"))
+    if not re.search(r"(?m)^- Enforced by:\s*\S", block):
+        errs.append((VOCABULARY_PATH, 1, "complete term has no Enforced by line"))
+    return errs
+
+
+def check_complete_claims(root: Path) -> list[tuple[str, int, str]]:
+    errs = []
+    readme = read_text(root / "README.md")
+    if readme is None:
+        return errs
+    status = "\n".join(line for line in readme.splitlines() if line.startswith(">"))
+    negated = re.sub(
+        r"\b(?:not|never|no longer|isn't|is not|was not|without)\s+(?:yet\s+)?complete\b|\bincomplete\b|\bunfinished\b",
+        " ",
+        status,
+        flags=re.I,
+    )
+    if not re.search(r"\bcomplete\b", negated, re.I):
+        return errs
+    for name, rx in COMPLETE_CLAUSES:
+        if not rx.search(status):
+            errs.append(("README.md", 1, f"status claims complete without proof: {name}"))
+    return errs
+
+
 def run(root: Path, report: bool = False) -> int:
     cfg = load_config(root)
     files = git_files(root)
@@ -495,6 +551,12 @@ def run(root: Path, report: bool = False) -> int:
     if "policy-floor" in rules:
         for rel, ln, msg in check_policy_floor(root, files):
             failures.append(("policy-floor", rel, ln, msg))
+    if "complete-definition" in rules:
+        for rel, ln, msg in check_complete_definition(root):
+            failures.append(("complete-definition", rel, ln, msg))
+    if "complete-claim" in rules:
+        for rel, ln, msg in check_complete_claims(root):
+            failures.append(("complete-claim", rel, ln, msg))
 
     # legacy exceptions keyed by rule + path
     legacy = {(e.get("rule"), e.get("path")) for e in cfg.get("legacyExceptions", [])}

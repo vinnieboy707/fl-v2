@@ -19,3 +19,7 @@ Public download for the FlashLiquidator v2 phone bundle (zip only).
 - File purposes: `python3 scripts/file_purposes.py --check`
 - AGENTS rules: `python3 scripts/agents_rules.py --check`
 - Tests: `python3 -m unittest discover -s tests`
+
+## Words
+
+- Vocabulary: `docs/VOCABULARY.md`. It defines `complete`: the full check ran on the current code, exited 0, and showed every test passed, with strict lint, strict TypeScript and strict Python clean (where used). fl-v2 is **not complete** until that proof exists.

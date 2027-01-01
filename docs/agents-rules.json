@@ -10,7 +10,9 @@
   "dry-run-default",
   "generated-blocks",
   "policy-floor",
-  "active-referenced"
+  "active-referenced",
+  "complete-definition",
+  "complete-claim"
  ],
  "ruleDescriptions": {
   "purpose-header": "Every source file has a PURPOSE line at the top (Chenzo rule: every file states its purpose).",
@@ -22,7 +24,9 @@
   "dry-run-default": "`DRY_RUN` never defaults to false in an example or config file.",
   "generated-blocks": "Generated block markers are balanced in Markdown and HTML.",
   "policy-floor": "`policy.json` keeps `minProfitOverGasUsd` at 0 when the field exists (m321).",
-  "active-referenced": "Every file listed active in docs/FILE_PURPOSES.md is referenced."
+  "active-referenced": "Every file listed active in docs/FILE_PURPOSES.md is referenced.",
+  "complete-definition": "docs/VOCABULARY.md defines complete as a full check that ran on the current code, exited 0, passed every test, and was clean under strict lint, strict TypeScript and strict Python.",
+  "complete-claim": "A README status that claims complete must carry the proof: run on the current code, exit 0, every test passed, strict lint, strict TypeScript and strict Python."
  },
  "excludePaths": [],
  "secretAllowlist": []
