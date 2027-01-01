@@ -1,0 +1,11 @@
+{
+  "name": "fl-v2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Base Liquidator: public download and web front end for the Base loan liquidator tool.",
+  "scripts": {
+    "verify": "python3 scripts/verify.py --strict",
+    "test": "python3 -m unittest discover -s tests",
+    "serve": "python3 scripts/serve_site.py"
+  }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<!-- PURPOSE: Interactive guided onboarding walkthrough for Base Liquidator with numbered steps, a progress bar, saved place, and plain-words definitions. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guided tour — Base Liquidator for someone new to crypto</title>
+  <meta name="description" content="A guided walkthrough of Base Liquidator in plain words, for someone who knows nothing about crypto.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Base Liquidator</a>
+      <nav aria-label="Main pages">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="walkthrough.html" aria-current="page">Guided tour</a></li>
+          <li><a href="download.html">Download and setup</a></li>
+          <li><a href="safety.html">Risk and safety</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section aria-labelledby="tour-heading">
+      <p class="eyebrow">Guided onboarding</p>
+      <h1 id="tour-heading">A guided walkthrough for someone new to crypto</h1>
+      <p class="lead">Short steps in plain words. Each step also has a plain-words definition for every term. Your place is saved on this device. You can skip the tour at any time and come back later.</p>
+
+      <div class="tour-progress">
+        <div class="progress-track" id="tour-progress-track" role="progressbar" aria-label="Tour progress through the numbered steps" aria-valuemin="0" aria-valuemax="100" aria-valuenow="10" aria-valuetext="Step 1 of 10">
+          <div class="progress-fill" id="tour-progress-fill"></div>
+        </div>
+        <p class="tour-progress-label" id="tour-progress-label" aria-live="polite">Step 1 of 10 · 10% complete</p>
+      </div>
+
+      <noscript>
+        <p class="todo">The interactive tour needs JavaScript. Every step and every definition is still listed below on this page, so you can read the whole tour without it.</p>
+      </noscript>
+
+      <article class="tour-card" id="tour-card" aria-labelledby="tour-step-title">
+        <p class="step-number" id="tour-step-number">Step 1 of 10</p>
+        <h2 id="tour-step-title">What Base Liquidator does</h2>
+        <div id="tour-step-body">
+          <p>Base Liquidator is a tool that watches loan positions on the Base network.</p>
+          <p>A loan is money someone borrowed and promised to pay back with interest. When a loan becomes unsafe, the rules may let anyone close it and earn a small bonus.</p>
+          <p>Base Liquidator watches for that moment. It can act when the rules pass, and it can pay a small bonus when the rules pass. It does nothing on its own until you choose to deploy and run it.</p>
+        </div>
+      </article>
+
+      <div class="tour-actions">
+        <button type="button" class="btn ghost" id="tour-back">Back</button>
+        <button type="button" class="btn" id="tour-next">Next step</button>
+        <button type="button" class="btn ghost" id="tour-skip">Skip the tour</button>
+      </div>
+      <p class="note" id="tour-status" aria-live="polite"></p>
+
+      <div class="tour-actions" id="tour-resume" hidden>
+        <button type="button" class="btn" id="tour-resume-button">Show the tour again</button>
+      </div>
+
+      <p class="todo">TODO: add a short personal welcome from Chenzo here when he writes it.</p>
+
+      <section aria-labelledby="steps-heading" id="all-steps">
+        <h2 id="steps-heading">Every tour step in plain words</h2>
+        <ol class="rule-list">
+          <li><strong>What Base Liquidator does.</strong> It watches loan positions on the Base network. It can act when a loan becomes unsafe, and it can pay a small bonus when the rules pass.</li>
+          <li><strong>A wallet is your key to the money.</strong> A <button type="button" class="term-btn" data-term="wallet">wallet</button> holds your secret key and lets you approve actions. Never share the key. This project keeps no key in its files.</li>
+          <li><strong>The network is the shared record.</strong> Loan positions live on the Base <button type="button" class="term-btn" data-term="network">network</button>, which many computers keep in step. The record changes only when the network rules allow it.</li>
+          <li><strong>Gas is the small fee to act.</strong> Every action costs a small fee called <button type="button" class="term-btn" data-term="gas">gas</button>. The plan command shows the estimated cost before anything is sent.</li>
+          <li><strong>Loan health tells you when a loan is in trouble.</strong> <button type="button" class="term-btn" data-term="loan-health">Loan health</button> compares collateral with the size of the loan. When health drops below the safety line, the loan is unsafe.</li>
+          <li><strong>The liquidation bonus is the reward.</strong> A <button type="button" class="term-btn" data-term="liquidation-bonus">liquidation bonus</button> is a small extra amount paid for closing an unsafe loan. It is not a promise of profit.</li>
+          <li><strong>A flash loan borrows and repays in one step.</strong> A <button type="button" class="term-btn" data-term="flash-loan">flash loan</button> is paid back in the same single action. If it cannot be paid back, the whole action is undone.</li>
+          <li><strong>The keeper is the watcher.</strong> The keeper is the program that keeps checking loan positions. The home page shows whether that can be confirmed, or says Unavailable.</li>
+          <li><strong>You are in control of every key step.</strong> Deploying needs your key and your decision. The tool never deploys by itself.</li>
+          <li><strong>Where to go next.</strong> Open the <a href="download.html">download and setup page</a> for the bundle and the exact commands, then the <a href="safety.html">risk and safety page</a> before you deploy.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="glossary-heading" id="glossary">
+        <h2 id="glossary-heading">Plain-words definitions for every term</h2>
+        <p>Each term below also opens in a popup anywhere it appears as a blue button on this site.</p>
+        <dl class="glossary">
+          <div id="term-wallet">
+            <dt>Wallet</dt>
+            <dd>A wallet is a small program that holds your secret key and lets you approve actions with your money. Your secret key is like the only key to a safe. Anyone who has it can move the money, so you never share it, save it in a file, or paste it into a chat.</dd>
+          </div>
+          <div id="term-network">
+            <dt>Network</dt>
+            <dd>A network is a shared record of money and loan positions that many computers keep in step. Base is the network this tool watches. No single person can quietly edit that record; a change happens only when the network rules allow it.</dd>
+          </div>
+          <div id="term-gas">
+            <dt>Gas</dt>
+            <dd>Gas is the small fee the network charges to carry out an action. On Base you pay gas in a coin called ETH. Without a little ETH in the wallet, an action cannot be sent. The plan command shows the estimated cost before anything is sent.</dd>
+          </div>
+          <div id="term-loan-health">
+            <dt>Loan health</dt>
+            <dd>Loan health is a measure of how much the loan is backed by the money the borrower put up as a promise, called collateral. When the value of that collateral falls too low compared with the loan, the loan becomes unsafe, and the rules may let someone close it.</dd>
+          </div>
+          <div id="term-liquidation-bonus">
+            <dt>Liquidation bonus</dt>
+            <dd>A liquidation bonus is a small extra amount paid out of the borrower's collateral to the person who closes an unsafe loan. It is a reward for doing that work, and it is not guaranteed. Fees and gas can use up the bonus, and a run can fail.</dd>
+          </div>
+          <div id="term-flash-loan">
+            <dt>Flash loan</dt>
+            <dd>A flash loan is money borrowed and paid back in the same single action. If the action cannot pay the loan back with the fee, the whole action is undone as if it never happened. Base Liquidator uses a flash loan so it does not need to hold the full loan amount in advance.</dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+  </main>
+
+  <dialog class="term-dialog" id="term-dialog" aria-labelledby="term-dialog-title">
+    <h2 id="term-dialog-title">Plain-words definition</h2>
+    <p id="term-dialog-body"></p>
+    <button type="button" class="btn" id="term-dialog-close">Close the definition</button>
+  </dialog>
+
+  <footer class="site-footer wrap">
+    <p>Base Liquidator is the public download and web front end in the repository <a href="https://github.com/vinnieboy707/fl-v2">fl-v2</a>. The repository holds no key and no secret.</p>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/tour.js"></script>
+  <script src="assets/live.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

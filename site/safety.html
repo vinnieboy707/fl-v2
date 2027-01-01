@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- PURPOSE: Risk and safety page for Base Liquidator that lists what the tool will never do, what needs Chenzo's key and decision, and the limits. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Risk and safety — Base Liquidator</title>
+  <meta name="description" content="What Base Liquidator will never do, what needs Chenzo's key and decision, and the limits you should know.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Base Liquidator</a>
+      <nav aria-label="Main pages">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="walkthrough.html">Guided tour</a></li>
+          <li><a href="download.html">Download and setup</a></li>
+          <li><a href="safety.html" aria-current="page">Risk and safety</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="eyebrow">Risk and safety</p>
+    <h1>Risk and safety</h1>
+    <p class="lead">Read this page before you deploy or run Base Liquidator. It lists what the tool will never do, what needs Chenzo's key and decision, and the limits you should know.</p>
+
+    <section aria-labelledby="never-heading">
+      <h2 id="never-heading">What Base Liquidator will never do</h2>
+      <ul class="rule-list">
+        <li>It will never hold a key or a secret in this repository. No key value lives in a tracked file.</li>
+        <li>It will never print your key. The setup reads the key without showing it and without saving it to history.</li>
+        <li>It will never sign or send during a plan command. The plan command is a dry run.</li>
+        <li>It will never deploy without the explicit confirmation word <code>CONFIRM_DEPLOY=yes</code> and your key.</li>
+        <li>It will never send a keeper action unless you add <code>--send</code> to the keeper command.</li>
+        <li>It will never show a failed read as zero. If a public read fails, the page says Unavailable and the reason.</li>
+        <li>It will never buy anything, move money to anyone, or ask for your key in a chat, a web page, or a screenshot.</li>
+        <li>It will never act on a healthy loan, and it stops when the network rules do not pass.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="key-heading">
+      <h2 id="key-heading">What needs Chenzo's key and decision</h2>
+      <ul class="rule-list">
+        <li><strong>Deploying the contract.</strong> This needs the deploy key and an explicit go-ahead. Nobody else should do it for him.</li>
+        <li><strong>Allowing the swap paths.</strong> This needs the owner wallet in the phone browser, after the deploy.</li>
+        <li><strong>Pointing the keeper at the new contract and stopping the old one.</strong> Both change live behaviour, so both wait for his decision.</li>
+        <li><strong>Running one small liquidation.</strong> The keeper command prints a plan and stops. Adding <code>--send</code> is his decision and his key.</li>
+        <li><strong>Changing the operator or the minimum profit setting.</strong> Both are owner wallet actions in the browser.</li>
+      </ul>
+      <p>Until he decides, the bundle stays a download. Nothing on this site sends, signs, deploys, or moves money.</p>
+    </section>
+
+    <section aria-labelledby="limits-heading">
+      <h2 id="limits-heading">The limits you should know</h2>
+      <ul class="rule-list">
+        <li><strong>The archive is checked, not the whole tool.</strong> Only the archive passes an unzip test. The Hardhat test suite needs the install, a Base network read address, and a funded deploy key, so it has not been run on this repository.</li>
+        <li><strong>No deployment has been checked.</strong> The status in the readme says NOT READY for that reason.</li>
+        <li><strong>No profit is promised.</strong> A <button type="button" class="term-btn" data-term="liquidation-bonus">liquidation bonus</button> is not guaranteed. Fees and <button type="button" class="term-btn" data-term="gas">gas</button> can use it up, and a run can fail.</li>
+        <li><strong>The keeper status cannot be confirmed yet.</strong> No keeper status source is published, so the home page says Unavailable for it. TODO: add a keeper heartbeat address when one exists.</li>
+        <li><strong>Public reads can fail.</strong> If a public Base read node is slow or down, the live status area says Unavailable instead of guessing.</li>
+        <li><strong>Risk of loss and risk of mistakes.</strong> Keys, gas, loan health and network rules are real money and real risk. If anything is unclear, stop and ask Chenzo first. TODO: add the written review of audit findings here when Chenzo approves the wording.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="doubt-heading">
+      <h2 id="doubt-heading">If you are not sure</h2>
+      <p>Stop. Do not paste a key anywhere. Do not add <code>--send</code> or <code>CONFIRM_DEPLOY=yes</code> until Chenzo says yes. Read the <a href="walkthrough.html">guided tour</a> again, and check the <a href="download.html">setup steps</a> against the setup file inside the bundle.</p>
+    </section>
+  </main>
+
+  <dialog class="term-dialog" id="term-dialog" aria-labelledby="term-dialog-title">
+    <h2 id="term-dialog-title">Plain-words definition</h2>
+    <p id="term-dialog-body"></p>
+    <button type="button" class="btn" id="term-dialog-close">Close the definition</button>
+  </dialog>
+
+  <footer class="site-footer wrap">
+    <p>Base Liquidator is the public download and web front end in the repository <a href="https://github.com/vinnieboy707/fl-v2">fl-v2</a>. The repository holds no key and no secret.</p>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/tour.js"></script>
+  <script src="assets/live.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

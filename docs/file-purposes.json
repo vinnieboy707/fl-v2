@@ -1,6 +1,6 @@
 {
  "repo": "fl-v2",
- "purpose": "Public download bundle for the FlashLiquidator v2 phone bundle; only the archive is checked.",
+ "purpose": "Public download and web front end for Base Liquidator; only the archive is checked.",
  "headerExclude": [],
  "activePrefixes": [],
  "duplicatePrefixes": {},

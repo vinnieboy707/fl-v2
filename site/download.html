@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<!-- PURPOSE: Download page for the Base Liquidator bundle with the real file size, the sha256 checksum, and the exact setup commands in copy boxes with machine labels. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download and setup — Base Liquidator bundle</title>
+  <meta name="description" content="Download the Base Liquidator bundle, check its size and sha256 checksum, and follow the exact setup commands.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Base Liquidator</a>
+      <nav aria-label="Main pages">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="walkthrough.html">Guided tour</a></li>
+          <li><a href="download.html" aria-current="page">Download and setup</a></li>
+          <li><a href="safety.html">Risk and safety</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="eyebrow">Bundle download</p>
+    <h1>Download the Base Liquidator bundle</h1>
+    <p class="lead">The bundle is one zip file. It holds the Solidity contracts, the Hardhat tests, the Base v2 config, the deploy and verify scripts, and a setup file called <code>DEPLOY-V2.md</code>.</p>
+
+    <section aria-labelledby="file-heading">
+      <h2 id="file-heading">The file, its size and its checksum</h2>
+      <dl class="file-meta">
+        <dt>Display name</dt>
+        <dd>Base Liquidator bundle</dd>
+        <dt>File in repository</dt>
+        <dd>dist/fl-v2.zip</dd>
+        <dt>File size</dt>
+        <dd>76,526 bytes (about 75 KB)</dd>
+        <dt>sha256 checksum</dt>
+        <dd>9a3450b01fd56c6c786cf071c5049ffd84dda8c9c6d8ba8d718f2d35d6a9f93c</dd>
+      </dl>
+      <div class="actions">
+        <a class="btn" href="../dist/fl-v2.zip" download>Download the Base Liquidator bundle (zip)</a>
+      </div>
+      <p>After the download, check the file matches. On a laptop, the command is <code>sha256sum dist/fl-v2.zip</code>. The result must equal the checksum above, letter for letter. If it differs, do not unpack the file.</p>
+    </section>
+
+    <section aria-labelledby="setup-heading">
+      <h2 id="setup-heading">Setup walkthrough, step by step</h2>
+      <p>Every command below is in its own copy box. Each box carries the machine it runs on. The phone steps come from the setup file <code>DEPLOY-V2.md</code> inside the bundle. Do not paste your key into a chat, a web page, a file, or a screenshot.</p>
+
+      <h3>Step 1: Unpack the bundle on the phone</h3>
+      <p>Download the zip to the phone first, then run these commands in Termux, one after the other.</p>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">PHONE (Termux)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Termux command: move to the keeper folder"><code>cd ~/aave-keeper-base</code></pre>
+      </div>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">PHONE (Termux)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Termux command: make the bundle folder"><code>mkdir -p fl-v2</code></pre>
+      </div>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">PHONE (Termux)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Termux command: unpack the downloaded zip into the bundle folder"><code>unzip -o ~/storage/downloads/fl-v2.zip -d ~/aave-keeper-base/fl-v2</code></pre>
+      </div>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">PHONE (Termux)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Termux command: enter the bundle folder"><code>cd ~/aave-keeper-base/fl-v2</code></pre>
+      </div>
+
+      <h3>Step 2: Install and check the bundle</h3>
+      <p>The install skips hardhat, which needs a native program that Termux often cannot run. The check must end with <code>RESULT: PASS</code>. If it does not, stop.</p>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">PHONE (Termux)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Termux command: install the bundle packages"><code>npm ci --omit=dev</code></pre>
+      </div>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">PHONE (Termux)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Termux command: check the bundle"><code>npm run verify</code></pre>
+      </div>
+
+      <h3>Step 3: Plan the deploy, with no key and no transaction</h3>
+      <p>This prints the constructor arguments and the gas estimate, then stops. It is a dry run. Nothing is signed and nothing is sent.</p>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">PHONE (Termux)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Termux command: plan the deploy without sending"><code>npm run deploy:plan</code></pre>
+      </div>
+
+      <h3>Step 4: Deploy, which needs your key and your decision</h3>
+      <p>The first command asks for your key without showing it and without saving it to history. It is the only place the key is typed. The second command sends the deploy only when you add the confirmation word. Both steps need Chenzo's key and his decision.</p>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">PHONE (Termux)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Termux command: read the deploy key without showing it"><code>read -rs DEPLOYER_PRIVATE_KEY &amp;&amp; export DEPLOYER_PRIVATE_KEY</code></pre>
+      </div>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">PHONE (Termux)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Termux command: send the deploy with an explicit confirmation"><code>CONFIRM_DEPLOY=yes npm run deploy</code></pre>
+      </div>
+
+      <h3>Step 5: Check the live contract matches the source</h3>
+      <p>Replace <code>0xPASTE_NEW_ADDRESS</code> with the address that step 4 printed. The check must end with <code>RESULT: PASS</code>.</p>
+
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">PHONE (Termux)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Termux command: verify the deployed contract address"><code>V2_ADDRESS=0xPASTE_NEW_ADDRESS npm run verify</code></pre>
+      </div>
+
+      <h3>Step 6: The laptop, vdizzle terminal</h3>
+      <p class="todo">TODO: the laptop steps are not confirmed yet. Only the phone (Termux) steps in <code>DEPLOY-V2.md</code> are checked. Do not run the laptop commands until Chenzo confirms them on the vdizzle terminal.</p>
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="machine">LAPTOP (vdizzle terminal)</span>
+          <button type="button" class="copy-btn" data-copy>Copy the command</button>
+        </div>
+        <pre tabindex="0" aria-label="Laptop command placeholder: confirm the bundle folder first"><code># TODO: confirm the bundle folder path on the vdizzle terminal, then run the same check as the phone</code></pre>
+      </div>
+
+      <h3>After the deploy</h3>
+      <p>The rest of the setup is in <code>DEPLOY-V2.md</code> inside the bundle: verify the source on Basescan, allow the swap paths from the owner wallet, point the keeper at the new contract, and stop the old one. Steps that need the owner wallet happen in the phone browser, not in Termux.</p>
+      <p class="note">The full list of limits and the rules about keys are on the <a href="safety.html">risk and safety page</a>.</p>
+    </section>
+  </main>
+
+  <dialog class="term-dialog" id="term-dialog" aria-labelledby="term-dialog-title">
+    <h2 id="term-dialog-title">Plain-words definition</h2>
+    <p id="term-dialog-body"></p>
+    <button type="button" class="btn" id="term-dialog-close">Close the definition</button>
+  </dialog>
+
+  <footer class="site-footer wrap">
+    <p>Base Liquidator is the public download and web front end in the repository <a href="https://github.com/vinnieboy707/fl-v2">fl-v2</a>. The repository holds no key and no secret.</p>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/tour.js"></script>
+  <script src="assets/live.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

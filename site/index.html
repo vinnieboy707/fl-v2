@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!-- PURPOSE: Landing page for Base Liquidator that says in plain words what the tool does and shows the public read-only live status area. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Base Liquidator — watches Base loan positions and can act when a loan becomes unsafe</title>
+  <meta name="description" content="Base Liquidator is a downloadable phone tool that watches loan positions on the Base network and can act when a loan becomes unsafe.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html">Base Liquidator</a>
+      <nav aria-label="Main pages">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="walkthrough.html">Guided tour</a></li>
+          <li><a href="download.html">Download and setup</a></li>
+          <li><a href="safety.html">Risk and safety</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-heading">
+      <p class="eyebrow">Base network loan watcher</p>
+      <h1 id="hero-heading">Base Liquidator</h1>
+      <p class="lead">Base Liquidator watches loan positions on the Base network. It can act when a loan becomes unsafe, and it can pay a small bonus to the operator when the rules pass.</p>
+      <p>It is a small downloadable tool for a phone. This page explains it in plain words, shows live public status, and gives the exact setup steps. You stay in control: nothing is sent or signed without your key and your decision.</p>
+      <div class="actions">
+        <a class="btn" href="walkthrough.html">Start the guided tour</a>
+        <a class="btn ghost" href="download.html">Download and setup</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="plain-heading">
+      <h2 id="plain-heading">What it does, in plain words</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>It watches loan positions on Base</h3>
+          <p>People borrow money against collateral on the Base network. Base Liquidator reads those loan positions and checks their health.</p>
+        </article>
+        <article class="card">
+          <h3>It can act when a loan becomes unsafe</h3>
+          <p>When collateral falls too low, the rules may let anyone close the loan. Base Liquidator can act at that moment, and only when every rule passes.</p>
+        </article>
+        <article class="card">
+          <h3>It can pay a small bonus when the rules pass</h3>
+          <p>Closing an unsafe loan can pay a small bonus to the operator. The bonus is not guaranteed. Fees and gas can use it up, and a run can fail.</p>
+        </article>
+      </div>
+      <p class="note">New to crypto? Words like <button type="button" class="term-btn" data-term="wallet">wallet</button>, <button type="button" class="term-btn" data-term="network">network</button>, <button type="button" class="term-btn" data-term="gas">gas</button>, <button type="button" class="term-btn" data-term="loan-health">loan health</button>, <button type="button" class="term-btn" data-term="liquidation-bonus">liquidation bonus</button> and <button type="button" class="term-btn" data-term="flash-loan">flash loan</button> have plain-words definitions. The <a href="walkthrough.html">guided tour</a> explains all of them step by step.</p>
+    </section>
+
+    <section aria-labelledby="live-heading">
+      <h2 id="live-heading">Live status, read only</h2>
+      <p>These values come from public read-only Base network data. Nothing here signs or sends anything. If a value cannot be read, the page says <strong>Unavailable</strong> and the reason. It never shows a failed read as zero.</p>
+      <div class="status-grid">
+        <article class="status-card" id="status-block-card" data-status="loading">
+          <h3>Base network block</h3>
+          <p class="status-value" id="status-block-value" aria-live="polite">Reading the public Base network now.</p>
+          <p class="note">The newest block number on the Base network, read from a public read node.</p>
+        </article>
+        <article class="status-card" id="status-balance-card" data-status="loading">
+          <h3>Operator wallet balance</h3>
+          <p class="status-value" id="status-balance-value" aria-live="polite">Reading the public Base network now.</p>
+          <p class="note">The ETH balance of the operator wallet, read from a public read node. Operator address: <span class="mono">0xB2B33E9464c060aF8e6B95eaF77FE3954e7E13A0</span> (from the bundle config file).</p>
+        </article>
+        <article class="status-card" id="status-keeper-card" data-status="loading">
+          <h3>Keeper running</h3>
+          <p class="status-value" id="status-keeper-value" aria-live="polite">Reading the keeper status source now.</p>
+          <p class="note">Whether the keeper program is running. TODO: no keeper status source is published yet, so this value stays Unavailable until one is added.</p>
+        </article>
+      </div>
+      <noscript>
+        <p class="todo">Unavailable. JavaScript is needed to read the public Base network. The page does not show a failed read as zero.</p>
+      </noscript>
+    </section>
+
+    <section aria-labelledby="chart-heading">
+      <h2 id="chart-heading">Reading the Base block during this visit</h2>
+      <p>Each time this page opens, it reads the Base block number once. The chart shows the readings from this visit. The table below the chart carries the same facts in text.</p>
+      <figure class="chart-card" aria-labelledby="chart-figure-caption">
+        <svg id="block-chart" role="img" aria-labelledby="chart-svg-title chart-svg-desc" viewBox="0 0 720 360">
+          <title id="chart-svg-title">Base network block number for each successful reading in this visit</title>
+          <desc id="chart-svg-desc">Each blue bar shows one successful Base block reading. The bar height is the Base block number.</desc>
+          <text x="360" y="30" text-anchor="middle" class="chart-title">Base network block number for each successful reading in this visit</text>
+          <text x="360" y="196" text-anchor="middle" class="chart-axis">No successful reading has arrived yet during this visit</text>
+        </svg>
+        <figcaption id="chart-figure-caption" class="note">Base block number across the successful readings made during this page visit.</figcaption>
+        <table>
+          <caption>Recent Base network block readings from this visit</caption>
+          <thead>
+            <tr>
+              <th scope="col">Reading number during this visit</th>
+              <th scope="col">Base block number read from the public network</th>
+            </tr>
+          </thead>
+          <tbody id="block-table-body">
+            <tr>
+              <td colspan="2">No successful reading yet during this visit.</td>
+            </tr>
+          </tbody>
+        </table>
+      </figure>
+    </section>
+
+    <section aria-labelledby="next-heading">
+      <h2 id="next-heading">Where to go next</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Learn it from zero</h3>
+          <p>The <a href="walkthrough.html">guided tour</a> has numbered steps, a progress bar, and a plain-words definition for every term. It remembers where you stopped.</p>
+        </article>
+        <article class="card">
+          <h3>Get the bundle and run the steps</h3>
+          <p>The <a href="download.html">download and setup page</a> has the file size, the sha256 checksum, and the exact commands with the machine label for each one.</p>
+        </article>
+        <article class="card">
+          <h3>Know the limits first</h3>
+          <p>The <a href="safety.html">risk and safety page</a> lists what the tool will never do, what needs Chenzo's key and decision, and the limits.</p>
+        </article>
+      </div>
+      <p class="todo">TODO: add a short owner note here when Chenzo writes it.</p>
+    </section>
+  </main>
+
+  <dialog class="term-dialog" id="term-dialog" aria-labelledby="term-dialog-title">
+    <h2 id="term-dialog-title">Plain-words definition</h2>
+    <p id="term-dialog-body"></p>
+    <button type="button" class="btn" id="term-dialog-close">Close the definition</button>
+  </dialog>
+
+  <footer class="site-footer wrap">
+    <p>Base Liquidator is the public download and web front end in the repository <a href="https://github.com/vinnieboy707/fl-v2">fl-v2</a>. The repository holds no key and no secret.</p>
+  </footer>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/tour.js"></script>
+  <script src="assets/live.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>
